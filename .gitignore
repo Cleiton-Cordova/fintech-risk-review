@@ -1,0 +1,5 @@
+HI-Small_Trans.csv
+data/raw/
+.env
+.venv/
+__pycache__/
