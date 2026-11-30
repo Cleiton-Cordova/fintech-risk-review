@@ -1,0 +1,3 @@
+Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,Amount Paid,Payment Currency,Payment Format,Is Laundering
+2022/09/01 09:00,010,TEST001,020,TEST002,25.00,Euro,25.00,Euro,Cheque,0
+2022/09/01 09:05,010,TEST003,020,TEST004,18.50,Euro,abc,Euro,Cheque,0
