@@ -1,0 +1,49 @@
+name: Test transaction ingestion
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      POSTGRES_PASSWORD: local_ci_test_password
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: fintech_admin
+          POSTGRES_DB: fintech_risk_test
+          POSTGRES_PASSWORD: local_ci_test_password
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U fintech_admin -d fintech_risk_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Create test tables
+        env:
+          PGPASSWORD: ${{ env.POSTGRES_PASSWORD }}
+        run: |
+          for file in sql/*.sql; do
+            psql -h 127.0.0.1 -p 5434 -U fintech_admin -d fintech_risk_test \
+              -v ON_ERROR_STOP=1 -f "$file"
+          done
+
+      - name: Run ingestion test
+        run: python -m pytest -q tests/test_load_batch.py
