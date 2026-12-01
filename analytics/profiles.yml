@@ -1,0 +1,12 @@
+fintech_risk_review:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: 127.0.0.1
+      port: 5434
+      user: fintech_admin
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: fintech_risk
+      schema: analytics
+      threads: 2

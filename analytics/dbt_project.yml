@@ -1,0 +1,10 @@
+name: fintech_risk_review
+version: "1.0.0"
+config-version: 2
+
+profile: fintech_risk_review
+model-paths: ["models"]
+
+models:
+  fintech_risk_review:
+    +materialized: view
